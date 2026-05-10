@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #39FF14;
+  --dark: #0a0a0a;
+  --card: #111111;
+  --border: #1e1e1e;
+  --muted: #666666;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--dark);
+  color: #ffffff;
+  font-family: 'DM Sans', sans-serif;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Neon glow effect */
+.neon-text {
+  color: var(--primary);
+  text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+}
+
+.neon-border {
+  border: 1px solid var(--primary);
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.2);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 2px; }
+
+/* Button styles */
+.btn-primary {
+  @apply bg-primary text-black font-bold py-3 px-6 uppercase tracking-wider hover:bg-opacity-90 transition-all duration-200;
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.1em;
+}
+
+.btn-outline {
+  @apply border border-primary text-primary font-bold py-3 px-6 uppercase tracking-wider hover:bg-primary hover:text-black transition-all duration-200;
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+/* Card styles */
+.card {
+  @apply bg-card border border-border rounded-none;
+}
+
+/* Input styles */
+.input {
+  @apply bg-black border border-border text-white px-4 py-3 w-full focus:outline-none focus:border-primary transition-colors;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s ease forwards;
+}
